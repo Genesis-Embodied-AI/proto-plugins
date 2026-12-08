@@ -1,0 +1,38 @@
+name = "gcloud"
+type = "cli"
+
+# Google ships the CLI only as versioned archives on dl.google.com. There is no
+# public repository to read tags from, and neither the bucket listing nor the
+# components manifest is the array proto's manifest resolver requires, so the
+# supported versions have to be listed here. A version absent from this list
+# cannot be pinned by any consumer: add it here first.
+[resolve]
+versions = ["594.0.1"]
+
+[install.arch]
+aarch64 = "arm"
+x86_64 = "x86_64"
+
+# Every archive nests the SDK under google-cloud-sdk/, stripped on unpack.
+# bin/gcloud is a launcher script that locates the SDK by resolving its own
+# path, so proto's symlinks and shims work. Only the Linux archives bundle a
+# Python interpreter: on macOS and Windows the launcher picks a python3 from
+# PATH, or the one CLOUDSDK_PYTHON names. Upstream publishes no checksum file,
+# hence no checksum-url. There is also no windows arm64 build.
+[platform.linux]
+download-file = "google-cloud-cli-{version}-linux-{arch}.tar.gz"
+archive-prefix = "google-cloud-sdk"
+exe-path = "bin/gcloud"
+
+[platform.macos]
+download-file = "google-cloud-cli-{version}-darwin-{arch}.tar.gz"
+archive-prefix = "google-cloud-sdk"
+exe-path = "bin/gcloud"
+
+[platform.windows]
+download-file = "google-cloud-cli-{version}-windows-{arch}.zip"
+archive-prefix = "google-cloud-sdk"
+exe-path = "bin/gcloud.cmd"
+
+[install]
+download-url = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/{download_file}"

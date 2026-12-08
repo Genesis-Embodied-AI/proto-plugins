@@ -22,6 +22,7 @@ available plugins and the versions CI installs against.
 | [dprint](./dprint/) | Pluggable code formatter |
 | [flux](./flux/) | FluxCD CLI |
 | [flux-operator-mcp](./flux-operator-mcp/) | Flux Operator MCP server |
+| [gcloud](./gcloud/) | Google Cloud CLI |
 | [golangci-lint](./golangci-lint/) | Go linters aggregator |
 | [grpcurl](./grpcurl/) | curl for gRPC services |
 | [helm](./helm/) | Kubernetes package manager |
