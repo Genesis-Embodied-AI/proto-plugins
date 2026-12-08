@@ -16,6 +16,9 @@ proto install gcloud
 Only the Linux archives bundle Python. On macOS and Windows, gcloud runs on a `python3`
 from `PATH`, or on the interpreter `CLOUDSDK_PYTHON` points to.
 
+gcloud is reachable through its proto shim only: the plugin creates no link in
+`~/.proto/bin`, as the Windows launcher can't run from there.
+
 ## Bumping to a new release
 
 Google does not publish a version index proto can read, so `plugin.toml` carries an

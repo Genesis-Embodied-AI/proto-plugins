@@ -36,3 +36,7 @@ exe-path = "bin/gcloud.cmd"
 
 [install]
 download-url = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/{download_file}"
+# On Windows, proto would link bin/gcloud.cmd into ~/.proto/bin as gcloud.exe,
+# which can't run: it is a batch file, and it locates the SDK relative to its
+# own path. The shim runs the launcher in place, so it is the only entry point.
+no-bin = true

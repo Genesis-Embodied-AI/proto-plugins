@@ -17,16 +17,23 @@ if [ -z "$tools" ]; then
   exit 1
 fi
 
+# Git Bash on Windows only reports .exe and .com files, or files starting with
+# MZ or #!, as executable, so -x rejects batch launchers like gcloud.cmd that
+# Windows runs by their extension.
+is_windows_batch_file() {
+  [ "${OS:-}" = "Windows_NT" ] && case "$1" in *.cmd | *.bat) true ;; *) false ;; esac
+}
+
 failed=0
 for tool in $tools; do
   # || true: proto bin exits non-zero when exe-path is unresolvable.
   bin="$(proto bin "$tool" 2>/dev/null | tr -d '\r')" || true
   # -f rejects a directory (exe-path pointing into a nested archive); -x rejects
   # a non-executable. Both follow symlinks, so proto's shims pass.
-  if [ -n "$bin" ] && [ -f "$bin" ] && [ -x "$bin" ]; then
+  if [ -n "$bin" ] && [ -f "$bin" ] && { [ -x "$bin" ] || is_windows_batch_file "$bin"; }; then
     echo "ok   $tool"
   else
-    echo "FAIL $tool: no runnable executable (check exe-path)"
+    echo "FAIL $tool: no runnable executable at '${bin:-<none>}' (check exe-path)"
     failed=1
   fi
 done
